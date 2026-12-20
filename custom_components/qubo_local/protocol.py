@@ -76,6 +76,26 @@ def service_values(payload: str | bytes, service: str) -> dict[str, Any]:
     return _dict(entry.get("attributes"))
 
 
+# A plug drawing more than this has its relay closed. The plug reports power in W and
+# current in mA; an open relay reads 0, so these leave room for meter noise.
+LOAD_POWER_W = 1.0
+LOAD_CURRENT_MA = 50.0
+
+
+def drawing_load(values: dict[str, Any]) -> bool:
+    """True when a plug's metering shows a load, so its relay must be on.
+
+    No load says nothing: a plug that is on with nothing plugged in reads 0 too.
+    """
+    for field, threshold in (("power", LOAD_POWER_W), ("current", LOAD_CURRENT_MA)):
+        try:
+            if float(values.get(field)) > threshold:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
 @dataclass(frozen=True)
 class Heartbeat:
     """A device heartbeat."""

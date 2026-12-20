@@ -123,3 +123,17 @@ def test_refresh_commands_match_captured_messages():
         '{"command": {"devices": {"deviceUUID": "%s", "handleName": "%s", "services": '
         '{"aqiRefresh": {"commands": {"refresh": {"instanceId": 0, "parameters": {}}}}}}}}'
         % (DEVICE, USER))
+
+
+@pytest.mark.parametrize(("values", "expected"), [
+    ({"power": "12.5", "current": "54"}, True),
+    ({"power": "0.0", "current": "0"}, False),
+    ({"power": "0.4", "current": "3"}, False),  # meter noise on an open relay
+    ({"power": "0.8", "current": "60"}, True),  # a small load the power reading rounds down
+    ({"power": 5}, True),
+    ({"current": "x", "power": None}, False),
+    ({"voltage": "231", "consumption": "3.2"}, False),
+    ({}, False),
+])
+def test_drawing_load(values, expected):
+    assert protocol.drawing_load(values) is expected
