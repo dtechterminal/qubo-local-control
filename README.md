@@ -722,6 +722,9 @@ Developed by [@dtechterminal](https://github.com/dtechterminal)
 
 ## Changelog
 
+### v1.5.1
+- A plug's switch keeps its state across Home Assistant restarts instead of always showing off, and shows on when the plug reports a load before it reports its relay (#5)
+
 ### v1.5.0
 - Entities show as unavailable while the device reports itself offline, instead of keeping stale states
 - One MQTT subscription per device; subscriptions are now removed when an entry is reloaded or deleted
