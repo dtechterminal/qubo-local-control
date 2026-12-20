@@ -287,7 +287,7 @@ The JSON payload will contain:
 
 | Entity | Type | Description |
 |--------|------|-------------|
-| Switch | `switch` | Controls the power state |
+| Switch | `switch` | Controls the power state; restored after a Home Assistant restart, and shown as on when the plug reports a load before it reports its relay |
 | Power | `sensor` | Current power consumption (W) |
 | Voltage | `sensor` | Current voltage (V) |
 | Current | `sensor` | Current draw (A) |
